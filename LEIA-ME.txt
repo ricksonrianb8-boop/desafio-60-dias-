@@ -1,0 +1,11 @@
+DESAFIO 60 DIAS — COMO USAR
+
+1. Extraia o arquivo ZIP.
+2. Abra a pasta e toque/clique duas vezes em index.html.
+3. O site abre no navegador e salva os dias marcados neste aparelho/navegador.
+
+O Dia 1 começa na data em que o site foi criado/aberto pela primeira vez.
+O treino com corda começa no Dia 10.
+Para apagar o progresso, use "Zerar meu progresso neste aparelho".
+
+Observação: os treinos são sugestões gerais. Ajuste as repetições ao seu nível, descanse e pare se sentir dor.

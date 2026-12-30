@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171225">
+<title>60 dias • Projeto disciplina</title>
+<style>
+:root{--bg:#100d19;--panel:#1b1728;--panel2:#241e34;--purple:#9b72f2;--pink:#f078b5;--text:#f7f2ff;--muted:#aaa1bb;--green:#71d6a3;--line:#393149}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#34204a 0,transparent 32%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+.wrap{width:min(920px,100%);margin:auto;padding:24px 17px 50px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+.brand{font-weight:900;letter-spacing:.08em;font-size:13px;color:#d7c5ff}.tag{border:1px solid #514267;border-radius:30px;padding:7px 11px;color:#d9c8ff;font-size:11px;letter-spacing:.08em}
+.hero{background:linear-gradient(130deg,#33234b,#20182f 65%,#2d1b3b);border:1px solid #49375f;border-radius:25px;padding:25px;position:relative;overflow:hidden}
+.hero:after{content:"60";position:absolute;right:12px;top:-28px;font-size:150px;font-weight:1000;color:#ffffff09;pointer-events:none}
+.kicker{color:#e7a5d0;font-size:11px;font-weight:800;letter-spacing:.17em;text-transform:uppercase}
+h1{font-size:clamp(30px,7vw,48px);line-height:1.02;margin:10px 0}.hero p{color:#d0c5df;max-width:520px;line-height:1.5;margin:10px 0 20px;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;max-width:540px}.stat{background:#120e1c75;border:1px solid #ffffff18;border-radius:14px;padding:12px}.stat strong{display:block;font-size:22px}.stat span{font-size:10px;color:#bcb1ca;text-transform:uppercase;letter-spacing:.1em}
+.progressline{height:8px;background:#100d19;border-radius:20px;margin-top:17px;overflow:hidden;max-width:540px}.progressline i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--pink));border-radius:20px;transition:width .25s}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:27px 2px 13px}.sectionhead h2{font-size:18px;margin:0}.sectionhead small{color:var(--muted);font-size:11px}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:9px}.day{min-height:72px;border:1px solid var(--line);background:var(--panel);border-radius:14px;color:var(--text);padding:10px 5px;cursor:pointer;text-align:center;transition:.15s}.day:hover{transform:translateY(-2px);border-color:var(--purple)}.day b{display:block;font-size:17px}.day small{display:block;margin-top:4px;color:var(--muted);font-size:9px}.day.done{background:#17352e;border-color:#3d8b6d}.day.done small{color:#9ce4bf}.day.active{outline:2px solid var(--pink);background:#33213c}.day.locked{opacity:.5}
+.panel{margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:21px;padding:20px;display:none}.panel.show{display:block}.paneltop{display:flex;justify-content:space-between;align-items:center;gap:10px}.daylabel{font-size:11px;color:#d8a2d0;letter-spacing:.13em;text-transform:uppercase;font-weight:800}.panel h3{font-size:25px;margin:7px 0 4px}.sub{color:var(--muted);font-size:13px;margin:0 0 15px}.routine{display:grid;gap:8px}.step{display:flex;gap:12px;align-items:flex-start;background:var(--panel2);border-radius:13px;padding:12px}.time{min-width:48px;color:#d6baff;font-weight:800;font-size:12px}.step strong{font-size:13px}.step p{font-size:12px;color:#bcb3ca;margin:4px 0 0;line-height:1.45}.complete{margin-top:15px;width:100%;border:0;border-radius:13px;background:linear-gradient(100deg,var(--purple),var(--pink));color:white;font-weight:850;padding:14px;cursor:pointer;font-size:14px}.complete.donebtn{background:#245c47}.note{font-size:11px;color:var(--muted);line-height:1.5;margin:13px 2px 0}.reset{margin-top:20px;background:none;border:0;color:#8e849e;text-decoration:underline;font-size:11px;cursor:pointer}
+footer{text-align:center;color:#766d85;font-size:10px;margin-top:30px}
+@media(max-width:520px){.grid{grid-template-columns:repeat(5,1fr);gap:7px}.day{min-height:65px}.hero{padding:21px}.stats{gap:6px}.stat{padding:10px}.stat strong{font-size:19px}.sectionhead small{max-width:130px;text-align:right}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="brand">PROJETO • DISCIPLINA</div><div class="tag">DESAFIO 60 DIAS</div></div>
+  <section class="hero">
+    <div class="kicker">um dia de cada vez</div>
+    <h1>60 dias sem doce.</h1>
+    <p>Marque cada dia concluído e abra o treino correspondente. Constância vale mais que perfeição: respeite seu ritmo e faça pausas quando precisar.</p>
+    <div class="stats">
+      <div class="stat"><strong id="count">0/60</strong><span>Dias marcados</span></div>
+      <div class="stat"><strong id="percent">0%</strong><span>Progresso</span></div>
+      <div class="stat"><strong id="streak">0</strong><span>Sequência atual</span></div>
+    </div>
+    <div class="progressline"><i id="bar"></i></div>
+  </section>
+
+  <div class="sectionhead"><h2>Seu calendário</h2><small>Toque em um dia para ver o treino</small></div>
+  <div class="grid" id="days"></div>
+
+  <section class="panel" id="workout">
+    <div class="paneltop"><span class="daylabel" id="daylabel">DIA 01</span><span class="tag">25 MIN</span></div>
+    <h3 id="title">Treino do dia</h3>
+    <p class="sub" id="subtitle"></p>
+    <div class="routine" id="routine"></div>
+    <button class="complete" id="mark">Marcar dia como concluído</button>
+    <p class="note">Faça os movimentos com controle. Descanse quando necessário e adapte a quantidade de repetições à sua capacidade. Se sentir dor, pare. O treino não precisa ser feito no máximo todos os dias.</p>
+  </section>
+  <button class="reset" id="reset">Zerar meu progresso neste aparelho</button>
+  <footer>Seu progresso fica salvo somente neste navegador/aparelho.</footer>
+</div>
+<script>
+const workouts = [
+["Base e controle","Flexão inclinada ou tradicional: 3 séries confortáveis, sem chegar à falha.","Barra: 3 tentativas curtas, com assistência se precisar.","Finalize com mobilidade leve de ombros e braços."],
+["Empurrar + puxar","Flexão: 3 séries tranquilas, mantendo o corpo alinhado.","Barra: 3 séries de sustentação ou repetições assistidas.","Prancha: 3 séries curtas, respirando normalmente."],
+["Técnica de flexão","Flexão com joelhos apoiados ou tradicional: 4 séries leves.","Barra: 3 séries de descida controlada, com apoio seguro.","Mobilidade de punhos, ombros e coluna."],
+["Força leve","Flexão: 3 séries com pausa confortável entre elas.","Barra: 3 séries assistidas ou sustentação na posição inicial.","Agachamento livre: 3 séries em ritmo controlado."],
+["Controle corporal","Flexão: 3 séries sem pressa.","Barra: 3 séries assistidas, sem balançar o corpo.","Prancha lateral: 2 séries de cada lado."],
+["Dia de recuperação ativa","Mobilidade de ombros, punhos e quadril por alguns minutos.","Caminhada leve no lugar e alongamentos dinâmicos.","Flexão na parede: 2 séries fáceis. Barra opcional: apenas mobilidade pendurado com apoio."],
+["Resistência moderada","Flexão: 3 séries confortáveis.","Barra: 3 séries assistidas ou poucas repetições bem feitas.","Agachamento e prancha alternados, em ritmo leve."]
+];
+const ropeWorkouts = [
+["Coordenação com corda","Corda: 5 blocos de 1 minuto leve, descansando 1 minuto entre blocos.","Flexão: 3 séries confortáveis.","Barra: 3 séries assistidas ou de sustentação."],
+["Ritmo e controle","Corda: 6 blocos de 45 segundos leves, com 45 segundos de descanso.","Flexão inclinada ou tradicional: 3 séries.","Barra: 3 séries assistidas, sem impulso."],
+["Dia leve com corda","Corda: 4 blocos de 1 minuto em ritmo tranquilo, descansando bem.","Mobilidade de tornozelos e ombros.","Flexão na parede: 2 séries fáceis; barra opcional e leve."],
+["Força + coordenação","Corda: 5 blocos de 1 minuto em ritmo confortável.","Flexão: 3 séries controladas.","Barra: 3 séries assistidas ou sustentação."]
+];
+const completed = new Set(JSON.parse(localStorage.getItem("desafio60_done") || "[]"));
+const startDate = localStorage.getItem("desafio60_start") || new Date().toISOString().slice(0,10);
+localStorage.setItem("desafio60_start", startDate);
+let selected = null;
+const $ = id => document.getElementById(id);
+function dayData(n){
+  if(n===10) return ["Chegou a corda!","Primeiro contato com a corda","Corda: 4 blocos de 30 segundos bem leves, com descanso amplo entre eles.","Flexão: 3 séries confortáveis.","Barra: 3 séries assistidas ou sustentação curta."];
+  if(n>=10){
+    const r=ropeWorkouts[(n-10)%ropeWorkouts.length];
+    return [r[0],"Corda incluída a partir do Dia 10",...r.slice(1)];
+  }
+  const w=workouts[(n-1)%workouts.length];
+  return [w[0], n===6?"Recuperação também faz parte do progresso":"Calistenia sem corda — a corda ainda não chegou",...w.slice(1)];
+}
+function render(){
+  $("days").innerHTML="";
+  for(let n=1;n<=60;n++){
+    const b=document.createElement("button");
+    b.className="day"+(completed.has(n)?" done":"")+(selected===n?" active":"");
+    b.innerHTML=`<b>${String(n).padStart(2,"0")}</b><small>${completed.has(n)?"✓ concluído":"ver treino"}</small>`;
+    b.setAttribute("aria-label",`Dia ${n}${completed.has(n)?", concluído":""}`);
+    b.onclick=()=>openDay(n);
+    $("days").appendChild(b);
+  }
+  const c=completed.size;
+  $("count").textContent=`${c}/60`; $("percent").textContent=Math.round(c/60*100)+"%";
+  $("bar").style.width=(c/60*100)+"%";
+  let streak=0; for(let n=60;n>=1 && completed.has(n);n--) streak++;
+  $("streak").textContent=streak;
+}
+function openDay(n){
+  selected=n; const d=dayData(n);
+  $("daylabel").textContent=`DIA ${String(n).padStart(2,"0")} • 60`;
+  $("title").textContent=d[0]; $("subtitle").textContent=d[1];
+  const entries=[["5 min","Aquecimento: marcha no lugar e mobilidade leve de braços, ombros e punhos."],["15 min",d[2]+" "+d[3]],["5 min",d[4]+" Termine com respiração tranquila e mobilidade leve."]];
+  $("routine").innerHTML="";
+  entries.forEach(([t,txt])=>{const el=document.createElement("div");el.className="step";const time=document.createElement("div");time.className="time";time.textContent=t;const body=document.createElement("div");const strong=document.createElement("strong");strong.textContent=t==="5 min"&&entries.indexOf([t,txt])===0?"Preparação":t==="15 min"?"Parte principal":"Finalização";const p=document.createElement("p");p.textContent=txt;body.append(strong,p);el.append(time,body);$("routine").append(el);});
+  $("mark").textContent=completed.has(n)?"Desmarcar dia concluído":"Marcar dia como concluído";
+  $("mark").classList.toggle("donebtn",completed.has(n));
+  $("workout").classList.add("show"); render();
+  $("workout").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+$("mark").onclick=()=>{if(selected===null)return;if(completed.has(selected))completed.delete(selected);else completed.add(selected);localStorage.setItem("desafio60_done",JSON.stringify([...completed]));openDay(selected);};
+$("reset").onclick=()=>{if(confirm("Tem certeza de que deseja apagar os 60 dias marcados?")){completed.clear();localStorage.removeItem("desafio60_done");selected=null;$("workout").classList.remove("show");render();}};
+render();
+</script>
+</body></html>
